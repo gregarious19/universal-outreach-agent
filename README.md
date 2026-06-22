@@ -17,22 +17,22 @@ The agent completely automates the networking pipeline:
 ```mermaid
 graph TD
     User([User]) --> |1. Provides Context & Goal| UI[React Dashboard]
-    UI --> |2. Generate Prompts| LLM{LLM Provider<br/>OpenAI / Claude / Gemini}
+    UI --> |2. Generate Prompts| LLM{"LLM Provider (OpenAI/Claude/Gemini)"}
     LLM -.-> |3. Returns System Prompts| UI
     
-    UI --> |4. Start Agent| CrawlerAPI[/api/crawl/stream]
+    UI --> |4. Start Agent| CrawlerAPI["/api/crawl/stream"]
     CrawlerAPI --> |5. Identify Domains| LLM
     LLM -.-> |6. Seed URLs| Crawler[Backend Web Crawler]
     
     Crawler --> |7. Scrape & Extract Emails| Target1(Company Site A)
     Crawler --> |7. Scrape & Extract Emails| Target2(Company Site B)
-    Crawler -.-> |8. Stream Results (SSE)| UI
+    Crawler -.-> |8. Stream Results| UI
     
-    UI --> |9. Approve Targets & Draft| DraftAPI[/api/draft]
+    UI --> |9. Approve Targets & Draft| DraftAPI["/api/draft"]
     DraftAPI --> |10. Generate Emails| LLM
     LLM -.-> |11. Personalized Drafts| UI
     
-    UI --> |12. Review & Send| SendAPI[/api/send]
+    UI --> |12. Review & Send| SendAPI["/api/send"]
     SendAPI --> |13. Attach Base64 PDF| Resend[Resend Email API]
     Resend -.-> |14. Deliver| Inbox([Target Inbox])
 ```
